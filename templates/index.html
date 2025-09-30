@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Course Recommender</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow-sm p-4">
+        <h1 class="mb-4 text-center">🧠 AI Course Recommender</h1>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label for="user_query" class="form-label">What do you want to learn?</label>
+                <input type="text" class="form-control" id="user_query" name="user_query" placeholder="e.g., Python for data science" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Get Recommendations</button>
+        </form>
+
+        {% if recommendations %}
+        <hr>
+        <h3 class="mt-4">Recommended Courses:</h3>
+        <pre class="bg-white p-3 rounded shadow-sm">{{ recommendations }}</pre>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
